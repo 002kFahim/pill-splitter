@@ -1,0 +1,116 @@
+.container {
+  position: absolute;
+  inset: 0;
+  background: #b9d3f3;
+  cursor: crosshair;
+}
+
+/* Subtle bottom vignette */
+.vignette {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.08), transparent);
+}
+
+/* Pill base styles */
+.pill {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  background: var(--bg);
+  border: 2px solid rgba(20, 20, 23, 0.35); /* thinner, lighter */
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  mix-blend-mode: multiply;
+  will-change: transform;
+  transition: box-shadow 120ms ease, transform 120ms ease;
+  cursor: grab;
+}
+.pill:hover {
+  filter: brightness(1.02);
+}
+.dragging {
+  cursor: grabbing;
+}
+
+/* Per-corner radii (20px when true, 0px when false) */
+.tl {
+  border-top-left-radius: 20px;
+}
+.tr {
+  border-top-right-radius: 20px;
+}
+.br {
+  border-bottom-right-radius: 20px;
+}
+.bl {
+  border-bottom-left-radius: 20px;
+}
+.tl0 {
+  border-top-left-radius: 0;
+}
+.tr0 {
+  border-top-right-radius: 0;
+}
+.br0 {
+  border-bottom-right-radius: 0;
+}
+.bl0 {
+  border-bottom-left-radius: 0;
+}
+
+/* Drawing preview */
+.drawing {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: 20px;
+  border: 1.5px dashed rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+/* Crosshair */
+.crossV {
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+  height: 100%;
+  width: 2px;
+  left: var(--split-x);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.crossH {
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+  width: 100%;
+  height: 2px;
+  top: var(--split-y);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.crossDot {
+  pointer-events: none;
+  position: absolute;
+  z-index: 20;
+  width: 6px;
+  height: 6px;
+  left: calc(var(--split-x) - 3px);
+  top: calc(var(--split-y) - 3px);
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
